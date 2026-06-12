@@ -1,0 +1,29 @@
+[package]
+name = "hayro-py"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0 OR MIT"
+description = "Python bindings for the hayro PDF rasterizer: render PDF pages to bitmaps"
+rust-version = "1.85"
+
+[lib]
+name = "_hayro_py"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.26", features = ["generate-import-lib"] }
+hayro = "0.7"
+png = "0.18"
+
+# Pin these for wasix compatibility
+getrandom = "=0.3.3"
+target-lexicon = "0.13.2"
+
+[patch.crates-io]
+getrandom = { git = "https://github.com/wasix-org/getrandom", branch = "wasix-0.3.3" }
+target-lexicon = { git = "https://github.com/wasix-org/target-lexicon.git", branch = "wasix-0.13.2" }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
