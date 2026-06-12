@@ -8,3 +8,6 @@ __pycache__/
 .native-venv/
 .cross-venv/
 *.so
+wasix-test/site/
+wasix-test/*.whl
+wasix-build.log
